@@ -1143,6 +1143,79 @@
     ]
   },
   {
+  "id": "the-wicker-man",
+  "title": "The Wicker Man",
+  "source": "The Wicker Man",
+  "sourceType": "film",
+  "thumbnail": "/images/banners/wicker-man.png",
+  "year": 1973,
+  "difficulty": "hard",
+  "tags": ["folk-horror", "cult", "island", "investigation", "sacrifice", "slow-burn"],
+  "description": "A devout Christian police sergeant travels alone to the remote Scottish island of Summerisle to investigate the disappearance of a young girl. The islanders are cooperative, cheerful, and entirely unhelpful. They worship the old gods. The harvest has failed three years running. The May Day festival is tomorrow. Sergeant Howie does not understand what he has walked into until it is too late to walk out. Directed by Robin Hardy.",
+  "setup": [
+    "Use a remote island lot — Sulani dressed down, stripped of resort elements, replanted with dense deciduous trees, stone circles represented by debug objects, and a central village green with a Maypole. The island must feel self-contained — no mainland visible, no road off the lot.",
+    "The harbour is the only entry and exit point. It must be represented by a single dock object at the lot boundary. Howie's boat arrives on Day 1. It will not leave until he attempts to depart on Day 7.",
+    "Lord Summerisle is a middle-aged adult — educated, charming, entirely sincere in his paganism. He is not performing. This is worse. Suggested traits: Genius, Outgoing, Self-Assured, Mischievous, Snob. He owns everything on the island. Everyone answers to him.",
+    "Sergeant Neil Howie is a young adult — devout, upright, increasingly horrified. Suggested traits: Good, Neat, Bookworm, Hot-Headed, Family-Oriented. He begins the scenario with full needs and complete confidence in his authority. Both will erode.",
+    "Willow MacGregor is a young adult — the innkeeper's daughter, beautiful, pagan, assigned to Howie's room. Suggested traits: Outgoing, Romantic, Mischievous, Self-Assured, Creative. She is not what she appears to be serving. She is serving the island.",
+    "Miss Rose is a middle-aged adult — the island's schoolteacher, serene and instructive. Suggested traits: Genius, Neat, Loner, Cheerful. She teaches the children things that would disturb Howie deeply if he attended her lessons. He will.",
+    "Rowan Morrison is a child Sim — the missing girl, the stated reason for Howie's visit. Suggested traits: Loner, Gloomy, Bookworm. She is on the island. She has always been on the island. Her absence is a different kind of thing than Howie assumes.",
+    "The islanders are 8–10 NPCs — all adults, all warm, all participants. They must always appear to be doing something wholesome: tending gardens, hanging dried herbs, dancing near the Maypole, singing. The wholesome activity is the point. It is not a cover. It is the thing itself.",
+    "The Wicker Man structure is represented by a large debug object or build at the far end of the lot — visible from the village green, never explained, unlocked only on Day 7.",
+    "Howie begins the scenario with a Bible object in his inventory — a debug item. It must remain in his inventory. If it is ever removed, he has lost something he cannot name."
+  ],
+  "householdMembers": [
+    { "name": "Sergeant Neil Howie", "role": "The Investigator", "traits": ["Good", "Neat", "Bookworm", "Hot-Headed", "Family-Oriented"] },
+    { "name": "Lord Summerisle", "role": "The Lord", "traits": ["Genius", "Outgoing", "Self-Assured", "Mischievous", "Snob"] },
+    { "name": "Willow MacGregor", "role": "The Temptation", "traits": ["Outgoing", "Romantic", "Mischievous", "Self-Assured", "Creative"] },
+    { "name": "Miss Rose", "role": "The Teacher", "traits": ["Genius", "Neat", "Loner", "Cheerful"] }
+  ],
+  "goals": [
+    "Howie must discover 5 clues about Rowan Morrison's true situation before Day 7 — each represented by a 2-hour investigation or observation task.",
+    "Howie must resist Willow's advances for the entire scenario — he may not initiate or accept any romantic interaction from her. His faith and his fiancée at home are the two things the island cannot have.",
+    "Howie must attend Miss Rose's school lesson once — represented by spending 1 hour on the school lot — and leave more disturbed than when he entered.",
+    "Howie must confront Lord Summerisle directly before Day 6 — a hostile or tense conversation interaction that ends with Summerisle remaining entirely unruffled.",
+    "Howie must attempt to leave the island before Day 7. The attempt must fail."
+  ],
+  "rules": [
+    "Every day: Howie investigates — he must complete at least one 2-hour research or observation task before interacting socially with any islander. The investigation comes first. His authority depends on it remaining first.",
+    "Every day: every islander Howie speaks to gives him information that is true, cheerfully offered, and somehow more disturbing than silence would have been. Each conversation must end with Howie's mood dropping at least one bar.",
+    "Every day: Willow performs one act of deliberate temptation — a warm interaction, an invitation, a song through the wall of the inn. Howie must reject each one. The rejections are tracked — if he accepts any three in a row the scenario moves immediately to the bad ending.",
+    "Every day: the island performs one collective ritual — represented by all islander NPCs gathering at the Maypole or stone circle for one hour. Howie may observe but may not participate. His observation is always noted.",
+    "Every day: Lord Summerisle must perform one interaction with Howie that is generous, intellectually engaged, and completely opaque. He answers every question Howie asks. The answers are not helpful. They are not intended to be unhelpful. This is simply what the answers are.",
+    "Howie may not leave the lot boundary at any time. The harbour is accessible — the boat is not. This is never explained to him directly.",
+    "Once per scenario: Howie attends Miss Rose's school lesson. The children sing something. The lesson covers something that is not in any curriculum Howie recognises. He may ask one question. Miss Rose answers it warmly and completely. He leaves.",
+    "From Day 3 onward: Howie begins to find things that should not be where they are — Rowan's name in unexpected places, offerings that reference a specific use, a photograph that does not match the official story. Each discovery adds 1 clue.",
+    "From Day 5 onward: the May Day preparations intensify. Every islander NPC must be in costume or carrying flowers or performing some preparatory act. The island is becoming something. Howie can see it happening and cannot find the legal mechanism to stop it.",
+    "On Day 6: Howie confronts Lord Summerisle. Summerisle confirms everything — not because he slips, but because he sees no reason to deny it. He is proud. The harvest failed. The old contract requires payment. The payment has a specific form. Howie is the form.",
+    "On Day 7: the island unlocks the Wicker Man structure. All islanders gather. The scenario moves to its ending.",
+    "Howie's Bible object must remain in his inventory throughout. If he performs any prayer or devotional action — represented by a solo interaction with any religious object on the lot — his mood recovers one bar. This is the only thing that helps him. It does not help enough."
+  ],
+  "storyBeats": [
+    { "step": 1, "text": "The boat docks. The island is beautiful — stone walls, fruit trees, children playing near the harbour. The islanders greet Howie with genuine warmth. He shows them the photograph of Rowan Morrison. Nobody has seen her. They are sorry. They offer him a room at the inn." },
+    { "step": 2, "text": "The inn. Willow in the room next door. The sound through the wall. Howie sits on the edge of the bed with the Bible in his hands and does not sleep." },
+    { "step": 3, "text": "Miss Rose's school. The children are asked what the maypole represents. They answer without hesitation, in unison, correctly, in a way that is not the answer Howie learned in school." },
+    { "step": 4, "text": "The graves. One of them has Rowan's name on it. The date is this year. The islanders confirm she is dead. They are very sorry. They light a candle for her. Howie does not believe the grave." },
+    { "step": 5, "text": "Lord Summerisle in his garden. Howie asks direct questions and receives direct answers. By the end of the conversation he understands more and can do less. Summerisle offers him tea. It is very good tea." },
+    { "step": 6, "text": "Howie finds Rowan. She is alive, painted, prepared, calm in the specific way of someone who has been told a story about themselves and has decided to believe it. She does not want to be rescued. This is the worst thing Howie has discovered." },
+    { "step": 7, "text": "May Day. The costumes. The procession. The structure at the end of the lot that Howie has been looking at for six days and understanding more about with each day. The islanders are singing. They are always singing." }
+  ],
+  "endings": [
+    {
+      "title": "The Appointment",
+      "text": "Howie discovers all 5 clues, resists Willow, confronts Summerisle, and finds Rowan — and none of it is enough. The Wicker Man structure unlocks on Day 7. Howie is moved inside it. The islanders gather around it. Lord Summerisle addresses his people with genuine feeling — he loves them, he loves his island, he believes entirely in what he is doing. The structure burns. The harvest will recover next year. The island sings. Howie's Bible object is placed on the ground outside the structure where it will be found later by no one in particular."
+    },
+    {
+      "title": "The Policeman's Faith",
+      "text": "Howie completes all 5 clues and performs 3 or more prayer actions throughout the scenario, keeping his mood green through Day 6. He finds Rowan and gets her to the harbour before dawn on Day 7. The boat starts. This ending requires that Willow's temptation was never once accepted, that Howie's Bible remained in his inventory, and that he left the confrontation with Summerisle before it concluded — he walked away while Summerisle was still talking, which is the only kind of winning available to him on this island. They reach the mainland. Nobody believes him. He does not stop believing what he saw."
+    },
+    {
+      "title": "Summerisle",
+      "text": "Howie accepts one of Willow's advances before Day 5. His faith is compromised in a specific and irretrievable way. He continues the investigation but something in him is no longer entirely certain of its own ground. The island feels this. The May Day preparations proceed with slightly more warmth toward him than before — he is, after all, more suitable now. The Wicker Man burns on schedule. Lord Summerisle watches from the hill. The harvest will be magnificent this year."
+    }
+  ]
+},
+  {
   "id": "rebecca-ghost",
   "title": "Rebecca The Ghost",
   "source": "Rebecca",
