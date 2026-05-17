@@ -240,12 +240,17 @@ export default function SpinningWheel({ scenarios, isSpinning, onSpinEnd }: Spin
 
   return (
     <div ref={wrapperRef} className="w-full">
+      <span role="status" aria-live="polite" className="sr-only">
+        {isSpinning ? 'Spinning…' : ''}
+      </span>
       <canvas
         ref={canvasRef}
         width={size}
         height={size}
         className="w-full"
         style={{ imageRendering: 'crisp-edges' }}
+        role="img"
+        aria-label="Scenario selection wheel"
       />
     </div>
   )

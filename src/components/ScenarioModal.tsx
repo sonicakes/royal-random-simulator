@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { PiFilmSlate, PiBookOpenText } from 'react-icons/pi'
 import type { Scenario } from '../types/scenario'
@@ -17,12 +17,41 @@ const DIFFICULTY_CLASS: Record<Scenario['difficulty'], string> = {
 }
 
 export default function ScenarioModal({ scenario, onClose, onSpinAgain }: ScenarioModalProps) {
-  // close on Escape
+  const dialogRef = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
   }, [onClose])
+
+  // Move focus into modal on open
+  useEffect(() => {
+    const first = dialogRef.current?.querySelector<HTMLElement>('button, a[href]')
+    first?.focus()
+  }, [])
+
+  // Trap Tab/Shift+Tab within modal
+  useEffect(() => {
+    const el = dialogRef.current
+    if (!el) return
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const focusable = Array.from(
+        el.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      )
+      if (!focusable.length) return
+      const first = focusable[0]!
+      const last = focusable[focusable.length - 1]!
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    el.addEventListener('keydown', handler)
+    return () => el.removeEventListener('keydown', handler)
+  }, [])
 
   return (
     <div
@@ -30,6 +59,10 @@ export default function ScenarioModal({ scenario, onClose, onSpinAgain }: Scenar
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
         className="relative w-full max-w-md z-200 pt-px overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -54,7 +87,7 @@ export default function ScenarioModal({ scenario, onClose, onSpinAgain }: Scenar
         ) : (
           <img
             src={pickPlaceholder(scenario.id)}
-            alt="Spooky placeholder"
+            alt=""
             className="w-full h-65 object-cover mb-4 mt-8 clip-slash-left"
           />
         )}
@@ -62,7 +95,7 @@ export default function ScenarioModal({ scenario, onClose, onSpinAgain }: Scenar
         <p className="text-sm font-semibold font-sub uppercase tracking-widest text-ochre mb-1">
           You got…
         </p>
-        <h2 className="text-2xl font-display tracking-wide mb-1 capitalize">{scenario.title}</h2>
+        <h2 id="modal-title" className="text-2xl font-display tracking-wide mb-1 capitalize">{scenario.title}</h2>
         <p className="text-sm text-white/70 mb-3 flex gap-2 items-center">
           <span className="inline-flex items-center gap-1.5">
             {scenario.sourceType === 'film'
