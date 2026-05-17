@@ -88,7 +88,7 @@ export default function HomePage() {
               
               <p>
                 A companion project to{' '}<a href="https://cinefileblog.com/" target="_blank" rel="noopener noreferrer" className="text-ochre-btn hover:underline font-bold">The Cinefile Blog</a>{' '}and{' '}
-                <a href="https://open.spotify.com/show/5Ri7xJYDE9JDel4iCdl6LA?si=eb1e6971fd3d4844" target="_blank" rel="noopener noreferrer" className="text-ochre-btn hover:underline font-bold">The Kino Royale Podcast</a>,{' '}
+                <a href="https://kinoroyale.net/" target="_blank" rel="noopener noreferrer" className="text-ochre-btn hover:underline font-bold">The Kino Royale Podcast</a>,{' '}
                 <span className="italic">The Royal Simulator</span> turns horror films, TV shows and novels into playable Sims 4 scenarios — designed to recreate the logic and atmosphere of each source material inside the game. Each scenario includes full lot setup, household traits, daily rules, story beats, and multiple endings. Difficulty ratings run from easy one-night camps to hard multi-week deterioration arcs.
               </p>
             </div>

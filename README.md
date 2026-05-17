@@ -1,6 +1,6 @@
 # Royal Simulator
 
-A personal Sims 4 horror scenario generator, created with Claude's help. Gives players scenario ideas based on horror films and books — discovered via a spinning wheel, browsed in a searchable library, or navigated to directly. Pairs with [The Cinefile Blog](https://cinefileblog.com/) and [The Kino Royale Podcast](https://open.spotify.com/show/5Ri7xJYDE9JDel4iCdl6LA).
+A personal Sims 4 horror scenario generator, created with Claude's help. Gives players scenario ideas based on horror films and books — discovered via a spinning wheel, browsed in a searchable library, or navigated to directly. Pairs with [The Cinefile Blog](https://cinefileblog.com/) and [The Kino Royale Podcast](https://kinoroyale.net/).
 
 No backend. No database. No auth. All scenario data lives in a single JSON file.
 

@@ -10,7 +10,7 @@ export default function Footer() {
         GitHub
       </a>
       <span className="mx-2">·</span>
-      <span>Designed, Developed & Deployed by <span className="italic">The Film Lady Productions</span> in 2026</span>
+      <span>Designed, Developed & Deployed by <a href="https://filmladyproductions.netlify.app/" target="_blank" rel="noopener noreferrer" className="italic underline hover:text-[#D4920A] transition-colors">The Film Lady Productions</a> in 2026</span>
     </footer>
   )
 }
