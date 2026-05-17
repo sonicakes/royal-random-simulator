@@ -29,7 +29,7 @@ export default function NavBar() {
   return (
     <nav className="sticky top-0 z-100 bg-bg px-4 sm:px-6 font-display">
       <div className="max-w-6xl mx-auto h-14 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+        <Link to="/" aria-label="Royal Simulator – home" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
           <span className="text-white tracking-widest text-2xl uppercase">
             Royal Si<GemM />ulator
           </span>

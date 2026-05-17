@@ -161,6 +161,8 @@ export default function BrowsePage() {
           <button
             onClick={() => setShowFilters((v) => !v)}
             aria-label="Toggle filters"
+            aria-expanded={showFilters}
+            aria-controls="filter-panel"
             className={`relative flex items-center gap-2 px-4 py-2 border transition-colors cursor-pointer font-sub font-bold btn-skew ${
               showFilters
                 ? 'border-[#B87A0A] text-[#B87A0A] bg-[#B87A0A]/10'
@@ -179,13 +181,14 @@ export default function BrowsePage() {
 
         {/* Collapsible filter panel */}
         {showFilters && (
-          <div className="flex flex-col gap-3 pt-1">
+          <div id="filter-panel" className="flex flex-col gap-3 pt-1">
             {/* Source type + difficulty */}
             <div className="flex flex-wrap gap-2 items-center">
               {(['all', 'film', 'book', 'tv'] as const).map((v) => (
                 <button
                   key={v}
                   onClick={() => { setSourceType(v); setVisibleCount(PAGE_SIZE) }}
+                  aria-pressed={sourceType === v}
                   className={`px-3 py-1 text-sm font-semibold border transition-colors cursor-pointer btn-skew ${
                     sourceType === v
                       ? 'bg-ochre text-bg border-ochre'
@@ -206,6 +209,7 @@ export default function BrowsePage() {
                 <button
                   key={v}
                   onClick={() => { setDifficulty(v); setVisibleCount(PAGE_SIZE) }}
+                  aria-pressed={difficulty === v}
                   className={`px-3 py-1 text-sm font-semibold border transition-colors cursor-pointer btn-skew ${
                     difficulty === v
                       ? 'bg-ochre text-bg border-ochre'
@@ -221,6 +225,8 @@ export default function BrowsePage() {
             <div className="flex flex-col gap-2">
               <button
                 onClick={() => setShowTags((v) => !v)}
+                aria-expanded={showTags}
+                aria-controls="tag-panel"
                 className="flex items-center gap-2 text-sm text-white/60 hover:text-white/90 transition-colors cursor-pointer w-fit font-sub"
               >
                 <span>{showTags ? '▾' : '▸'} Tags</span>
@@ -232,11 +238,12 @@ export default function BrowsePage() {
                 )}
               </button>
               {showTags && (
-                <div className="flex flex-wrap gap-2">
+                <div id="tag-panel" className="flex flex-wrap gap-2">
                   {relevantTags.map((tag) => (
                     <button
                       key={tag}
                       onClick={() => toggleTag(tag)}
+                      aria-pressed={selectedTags.includes(tag)}
                       className={`px-2.5 py-0.5 text-xs font-medium border transition-colors cursor-pointer btn-skew ${
                         selectedTags.includes(tag)
                           ? 'bg-ochre/20 text-ochre border-ochre/50'
@@ -258,7 +265,7 @@ export default function BrowsePage() {
       {/* Results area */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 w-full">
         {/* Results count */}
-        <p className="text-sm text-white/60 mb-4">
+        <p role="status" aria-live="polite" className="text-sm text-white/60 mb-4">
           {filtered.length} scenario{filtered.length !== 1 ? 's' : ''}
           {selectedTags.length > 0 && ` · tags: ${selectedTags.join(', ')}`}
         </p>
